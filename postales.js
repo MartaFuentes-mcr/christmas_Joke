@@ -53,7 +53,7 @@ const postales = [
     title: "Level 8: High Score",
     message: "High Score: ¡has superado a Santa en entrega de paquetes!",
     icon: "🏆",
-    song: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Angels%20We%20Have%20Heard%20on%20High.mp3"
+    song: "asset/Jingle_Bells_Donald.mp3"
   },
   {
     id: 9,
@@ -88,7 +88,7 @@ const postales = [
     title: "Level 13: Glitch Free",
     message: "Glitch Free: ¡todo funciona como luces de Navidad en sincronía!",
     icon: "🕹️",
-    song: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Oh%20Holy%20Night.mp3"
+    song: "asset/Snowman.mp3"
   },
   {
     id: 14,
@@ -102,14 +102,14 @@ const postales = [
     title: "Level 15: Patch Notes",
     message: "Patch Notes: se corrigió el error de los calcetines desaparecidos.",
     icon: "📝",
-    song: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Up%20on%20a%20Housetop.mp3"
+    song: "asset/You_Make_It_Feel_Like_Christmas.mp3"
   },
   {
     id: 16,
     title: "Level 16: Rendering...",
     message: "Rendering...: cada frame brilla como la estrella de Belén.",
     icon: "🎨",
-    song: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Angels%20We%20Have%20Heard%20on%20High.mp3"
+    song: "asset/Rocking_Around_The_Christmas_Tree_Indian_Christmas_Remix.mp3"
   },
   {
     id: 17,
@@ -158,7 +158,7 @@ const postales = [
     title: "Level 23: Bonus Stage",
     message: "Bonus Stage: ¡una segunda ronda de galletas de jengibre!",
     icon: "⭐",
-    song: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Up%20on%20a%20Housetop.mp3"
+    song: "asset/Los_Lunnis_Nos_Vamos_A_La_Cama.mp3"
   },
   {
     id: 24,
@@ -172,6 +172,6 @@ const postales = [
     title: "Level 25: Loadout",
     message: "Arma desbloqueada: <em>Rifle de Asalto</em>. Prepárate para la batalla final.",
     icon: "🔫",
-    song: "asset/Loadout_Weapon.mp3"
+    song: "asset/En_un_Canasto.mp3"
   }
 ];

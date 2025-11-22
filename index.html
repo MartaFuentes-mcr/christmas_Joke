@@ -5,9 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>I ❤️ You</title>
-  <!-- Fuentes: Pixel para lo Gamer, Cursiva para lo Romántico -->
+  <!-- Fuentes -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Press+Start+2P&family=Outfit:wght@300;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Press+Start+2P&family=Outfit:wght@300;500;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -16,7 +16,10 @@
   <!-- Fondo de partículas/corazones -->
   <div id="snow-container"></div>
 
-  <!-- Overlay para oscurecer un poco el fondo -->
+  <!-- Kill Feed Container -->
+  <div id="kill-feed" class="kill-feed-container"></div>
+
+  <!-- Overlay -->
   <div class="overlay"></div>
 
   <!-- Papá Noel Animado -->
@@ -24,38 +27,72 @@
     <div class="santa">🎅</div>
   </div>
 
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="portada.html" class="nav-btn nav-back" title="Volver a la portada">
+        <span class="nav-icon">🎁</span>
+        <span class="nav-text">Portada</span>
+      </a>
+      <div class="nav-title">🎄 Calendario de Adviento 🎄</div>
+      <div class="nav-spacer"></div>
+    </div>
+  </nav>
+
   <main class="container">
     <header class="header">
-      <h1 class="main-title">Player 1 <span class="weapon">🔫</span> Player 2</h1>
-      <p class="subtitle">24 Levels of Love</p>
-
-      <!-- XP Bar -->
-      <div class="xp-container">
-        <div class="xp-label">Christmas Progress</div>
-        <div class="xp-bar-bg">
-          <div id="xp-bar-fill" class="xp-bar-fill" style="width: 0%;"></div>
-        </div>
-        <div id="xp-text" class="xp-text">0 / 24 XP</div>
+      <!-- Título en caja con borde dorado -->
+      <div class="title-box">
+        <h1 class="main-title">Player 1</h1>
+        <div class="weapon">🔫</div>
+        <h1 class="main-title">Player 2</h1>
       </div>
 
-      <!-- Cuenta Regresiva -->
+      <!-- Subtítulo en cursiva -->
+      <p class="subtitle">24 Levels of Love</p>
+
+      <!-- XP Bar con texto a la derecha -->
+      <div class="xp-container">
+        <div class="xp-label">CHRISTMAS PROGRESS</div>
+        <div class="xp-bar-wrapper">
+          <div class="xp-bar-bg">
+            <div id="xp-bar-fill" class="xp-bar-fill" style="width: 0%;"></div>
+          </div>
+          <div id="xp-text" class="xp-text">0 / 24 XP</div>
+        </div>
+      </div>
+
+      <!-- Countdown con círculos -->
       <div id="countdown-container">
         <p class="countdown-label">Time until Christmas:</p>
         <div id="countdown" class="countdown-timer">
-          <div class="time-unit"><span id="days">00</span><small>Days</small></div>
-          <div class="time-unit"><span id="hours">00</span><small>Hours</small></div>
-          <div class="time-unit"><span id="minutes">00</span><small>Mins</small></div>
-          <div class="time-unit"><span id="seconds">00</span><small>Secs</small></div>
+          <div class="time-circle">
+            <span id="days" class="time-number">00</span>
+            <small class="time-label">DAYS</small>
+          </div>
+          <div class="time-circle">
+            <span id="hours" class="time-number">00</span>
+            <small class="time-label">HOURS</small>
+          </div>
+          <div class="time-circle">
+            <span id="minutes" class="time-number">00</span>
+            <small class="time-label">MINS</small>
+          </div>
+          <div class="time-circle">
+            <span id="seconds" class="time-number">00</span>
+            <small class="time-label">SECS</small>
+          </div>
         </div>
       </div>
     </header>
 
+    <!-- Grid de calendario -->
     <div class="calendar-grid" id="calendar-grid">
       <!-- Los días se generarán con JS -->
     </div>
   </main>
 
-  <!-- Modal / Quest Log -->
+  <!-- Modal -->
   <div id="modal" class="modal">
     <div class="modal-content glass-panel">
       <span class="close-btn">&times;</span>
@@ -64,20 +101,63 @@
       </div>
       <div class="modal-body">
         <p id="modal-message">Loading...</p>
-        <!-- Voice Chat Button -->
-        <button id="voice-btn" class="action-btn">Voice Chat</button>
 
-        <!-- Reproductor de música -->
+        <button id="voice-btn" class="action-btn">
+          🎤 Voice Chat
+        </button>
+
         <div class="audio-player-container" id="audio-container" style="display: none;">
           <audio id="bg-music" controls>
             <source src="" type="audio/mpeg">
             Tu navegador no soporta audio.
           </audio>
         </div>
-
       </div>
       <div class="modal-footer">
-        <button class="action-btn" id="close-modal-btn">Close Log</button>
+        <button class="action-btn secondary-btn" id="close-modal-btn">
+          Close Log
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Theme Selector -->
+  <div class="theme-selector">
+    <button class="theme-btn active" data-theme="default" title="Classic Gold">🏆</button>
+    <button class="theme-btn" data-theme="ice" title="Ice Kingdom">❄️</button>
+    <button class="theme-btn" data-theme="cyber" title="Cyberpunk">🤖</button>
+    <button class="theme-btn" data-theme="retro" title="Retro Pixel">👾</button>
+  </div>
+
+  <!-- Achievements Section -->
+  <div class="container achievements-container">
+    <div class="title-box" style="min-width: 300px; padding: 1rem;">
+      <h2 class="main-title">ACHIEVEMENTS</h2>
+    </div>
+    <div class="achievements-grid" id="achievements-grid">
+      <!-- Achievements will be injected here -->
+    </div>
+  </div>
+
+  <!-- Santa's Terminal (Wishlist) -->
+  <div class="container terminal-container">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <span class="terminal-dot red"></span>
+        <span class="terminal-dot yellow"></span>
+        <span class="terminal-dot green"></span>
+        <span class="terminal-title">santa_server_v2.0.exe</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-output" id="terminal-output">
+          <p>> Connecting to North Pole Server...</p>
+          <p>> Connection established.</p>
+          <p>> Please enter your wishlist items:</p>
+        </div>
+        <div class="terminal-input-line">
+          <span class="prompt">user@xmas:~$</span>
+          <input type="text" id="wishlist-input" placeholder="Escribe tu deseo y presiona Enter..." autocomplete="off">
+        </div>
       </div>
     </div>
   </div>
@@ -89,7 +169,6 @@
       <h1 class="finale-title">¡Feliz Navidad a todos!</h1>
       <p class="finale-message">¡Un brindis por los buenos y malos momentos que hemos pasado juntos! ❤️</p>
 
-      <!-- Audio player for finale music -->
       <div class="finale-audio-container">
         <audio id="finale-music" controls>
           <source src="" type="audio/mpeg">
@@ -97,7 +176,9 @@
         </audio>
       </div>
 
-      <button id="replay-btn" class="action-btn">Volver al Calendario</button>
+      <button id="replay-btn" class="action-btn">
+        Volver al Calendario
+      </button>
     </div>
   </div>
 

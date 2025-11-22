@@ -7,9 +7,10 @@
     <title>Un Regalo Especial 🎁</title>
     <!-- Fuentes -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Press+Start+2P&family=Outfit:wght@300;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Press+Start+2P&family=Outfit:wght@300;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="portada.css" />
+    <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
@@ -19,13 +20,49 @@
     <!-- Overlay para oscurecer un poco el fondo -->
     <div class="overlay"></div>
 
-    <!-- PORTADA: Regalo que se abre -->
+    <!-- Partículas flotantes 3D -->
+    <div class="particles-3d" id="particles-3d"></div>
+
+    <!-- Navbar de Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-spacer"></div>
+            <div class="nav-title">🎁 Portada 🎁</div>
+            <a href="index.html" class="nav-btn nav-forward" title="Ir al calendario">
+                <span class="nav-text">Calendario</span>
+                <span class="nav-icon">🎄</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Gift Cover Container -->
     <div id="gift-cover" class="gift-cover">
         <div class="gift-cover-content">
+            <!-- Texto de bienvenida animado -->
+            <div class="welcome-text">
+                <h1 class="welcome-title">
+                    <span class="word">✨</span>
+                    <span class="word">Bienvenido</span>
+                    <span class="word">a</span>
+                    <span class="word">tu</span>
+                    <span class="word">Aventura</span>
+                    <span class="word">Navideña</span>
+                    <span class="word">✨</span>
+                </h1>
+            </div>
+
             <h1 class="gift-title">🎄 Un Regalo Especial Para Ti 🎄</h1>
-            <p class="gift-subtitle">Haz click en el regalo para abrirlo</p>
+            <p class="gift-subtitle">Haz click en el regalo para descubrir la magia</p>
 
             <div class="gift-box" id="gift-box">
+                <!-- Rayos de luz -->
+                <div class="light-rays">
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                    <div class="ray"></div>
+                </div>
+
                 <!-- Tapa del regalo -->
                 <div class="gift-lid">
                     <div class="lid-top"></div>
@@ -45,12 +82,62 @@
                 </div>
             </div>
 
-            <p class="gift-hint">👆 Click aquí 👆</p>
+            <p class="gift-hint">
+                <span class="hint-icon">👆</span>
+                <span class="hint-text">Click aquí para abrir</span>
+                <span class="hint-icon">👆</span>
+            </p>
+
+            <!-- Contador de clicks -->
+            <div class="click-counter" id="click-counter">
+                <span class="counter-text">Clicks hasta abrir: </span>
+                <span class="counter-number" id="counter-number">3</span>
+            </div>
         </div>
     </div>
 
     <!-- Scripts -->
     <script src="portada.js"></script>
+    <script>
+        // Crear partículas 3D
+        function create3DParticles() {
+            const container = document.getElementById('particles-3d');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle-3d';
+
+                // Posición aleatoria
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+
+                // Tamaño aleatorio
+                const size = 10 + Math.random() * 30;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+
+                // Delay aleatorio
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Animar palabras de bienvenida
+        function animateWelcomeText() {
+            const words = document.querySelectorAll('.word');
+            words.forEach((word, index) => {
+                word.style.animationDelay = (index * 0.1) + 's';
+            });
+        }
+
+        window.addEventListener('load', () => {
+            create3DParticles();
+            animateWelcomeText();
+        });
+    </script>
 </body>
 
 </html>
