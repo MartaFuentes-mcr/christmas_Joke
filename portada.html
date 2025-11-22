@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Un Regalo Especial 🎁</title>
+    <!-- Fuentes -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Press+Start+2P&family=Outfit:wght@300;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="portada.css" />
+</head>
+
+<body>
+    <!-- Fondo de partículas/corazones -->
+    <div id="snow-container"></div>
+
+    <!-- Overlay para oscurecer un poco el fondo -->
+    <div class="overlay"></div>
+
+    <!-- PORTADA: Regalo que se abre -->
+    <div id="gift-cover" class="gift-cover">
+        <div class="gift-cover-content">
+            <h1 class="gift-title">🎄 Un Regalo Especial Para Ti 🎄</h1>
+            <p class="gift-subtitle">Haz click en el regalo para abrirlo</p>
+
+            <div class="gift-box" id="gift-box">
+                <!-- Tapa del regalo -->
+                <div class="gift-lid">
+                    <div class="lid-top"></div>
+                    <div class="ribbon-horizontal"></div>
+                </div>
+
+                <!-- Cuerpo del regalo -->
+                <div class="gift-body">
+                    <div class="ribbon-vertical"></div>
+                    <div class="gift-shine"></div>
+                </div>
+
+                <!-- Contenido que se revela -->
+                <div class="gift-reveal">
+                    <div class="reveal-glow"></div>
+                    <div class="reveal-text">✨ Calendario de Adviento ✨</div>
+                </div>
+            </div>
+
+            <p class="gift-hint">👆 Click aquí 👆</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="portada.js"></script>
+</body>
+
+</html>
